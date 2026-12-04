@@ -2,6 +2,7 @@
 
 ```bash
 brew tap ygg-yaseen/tap git@github.com:ygg-yaseen/homebrew-tap.git
+brew trust --formula ygg-yaseen/tap/shift-scheduler   # Homebrew asks you to trust third-party formulas once
 brew install shift-scheduler
 brew services start shift-scheduler
 ```

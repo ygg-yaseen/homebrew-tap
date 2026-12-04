@@ -14,13 +14,8 @@ class ShiftScheduler < Formula
     libexec.install Dir["*"]
     # Keep the database outside the Cellar so upgrades and reinstalls never touch it.
     (bin/"shift-scheduler").write_env_script libexec/"bin/shift-scheduler.js",
-      PATH:    "#{Formula["node"].opt_bin}:$PATH",
+      PATH:    "#{formula_opt_bin("node")}:$PATH",
       DB_PATH: "${DB_PATH:-#{var}/shift-scheduler/shifts.db}"
-  end
-
-  def post_install
-    (var/"shift-scheduler").mkpath
-    (var/"log").mkpath
   end
 
   def caveats
